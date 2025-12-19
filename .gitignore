@@ -1,0 +1,34 @@
+# ===== Visual Studio =====
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ===== Build output =====
+bin/
+obj/
+
+# ===== .NET MAUI =====
+**/Platforms/*/bin/
+**/Platforms/*/obj/
+
+# ===== Rider / VS Code =====
+.idea/
+.vscode/
+
+# ===== OS =====
+Thumbs.db
+.DS_Store
+
+# ===== Logs =====
+*.log
+
+# ===== Packages =====
+packages/
+
+# ===== Secrets =====
+appsettings.Development.json
+
+# ===== ZIP / Large files =====
+*.zip
