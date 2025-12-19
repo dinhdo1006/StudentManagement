@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.MainPage"
+             Title="Dashboard"
+             BackgroundColor="#ecf0f1">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header Banner -->
+            <Frame BorderColor="#3498db" CornerRadius="20" Padding="25" HasShadow="True" BackgroundColor="#3498db">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="HỆ THỐNG QUẢN LÝ SINH VIÊN" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Chào mừng bạn đến với hệ thống quản lý toàn diện" FontSize="14" TextColor="#ecf0f1"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Quick Stats -->
+            <Label Text="Thống Kê Nhanh" FontSize="18" FontAttributes="Bold" TextColor="#2c3e50"/>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="auto,auto" ColumnSpacing="12" RowSpacing="12">
+                <!-- Stat 1: Students -->
+                <Frame Grid.Row="0" Grid.Column="0" BorderColor="#3498db" CornerRadius="15" Padding="20" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="Sinh Viên" FontSize="13" TextColor="#7f8c8d" HorizontalTextAlignment="Center"/>
+                        <Label x:Name="TotalStudentsLabel" Text="0" FontSize="28" FontAttributes="Bold" TextColor="#3498db" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Stat 2: Classes -->
+                <Frame Grid.Row="0" Grid.Column="1" BorderColor="#27ae60" CornerRadius="15" Padding="20" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="Lớp Học" FontSize="13" TextColor="#7f8c8d" HorizontalTextAlignment="Center"/>
+                        <Label x:Name="TotalClassesLabel" Text="0" FontSize="28" FontAttributes="Bold" TextColor="#27ae60" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Stat 3: Departments -->
+                <Frame Grid.Row="1" Grid.Column="0" BorderColor="#f39c12" CornerRadius="15" Padding="20" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="Khoa" FontSize="13" TextColor="#7f8c8d" HorizontalTextAlignment="Center"/>
+                        <Label x:Name="TotalDepartmentsLabel" Text="0" FontSize="28" FontAttributes="Bold" TextColor="#f39c12" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Stat 4: Subjects -->
+                <Frame Grid.Row="1" Grid.Column="1" BorderColor="#9b59b6" CornerRadius="15" Padding="20" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="Môn Học" FontSize="13" TextColor="#7f8c8d" HorizontalTextAlignment="Center"/>
+                        <Label x:Name="TotalSubjectsLabel" Text="0" FontSize="28" FontAttributes="Bold" TextColor="#9b59b6" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Menu Section -->
+            <Label Text="Chức Năng Quản Lý" FontSize="18" FontAttributes="Bold" TextColor="#2c3e50"/>
+
+            <Button Text="📚 Quản lý Sinh viên" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#3498db" TextColor="White" CornerRadius="12" 
+                    Clicked="OnStudentManagementClicked"/>
+
+            <Button Text="🎓 Quản lý Lớp học" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#27ae60" TextColor="White" CornerRadius="12"
+                    Clicked="OnClassManagementClicked"/>
+
+            <Button Text="🏢 Quản lý Khoa" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#f39c12" TextColor="White" CornerRadius="12"
+                    Clicked="OnDepartmentManagementClicked"/>
+
+            <Button Text="📖 Quản lý Môn học" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#9b59b6" TextColor="White" CornerRadius="12"
+                    Clicked="OnSubjectManagementClicked"/>
+
+            <!-- ✅ NÚT MỚI: QUẢN LÝ LỚP HỌC PHẦN -->
+            <Button Text="📑 Quản lý Lớp học phần" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#16a085" TextColor="White" CornerRadius="12"
+                    Clicked="OnSectionManagementClicked"/>
+
+            <!-- ✅ NÚT MỚI: ĐĂNG KÝ MÔN HỌC -->
+            <Button Text="✏️ Đăng ký Môn học" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#1abc9c" TextColor="White" CornerRadius="12"
+                    Clicked="OnEnrollmentManagementClicked"/>
+
+            <Button Text="📊 Quản lý Điểm" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#e74c3c" TextColor="White" CornerRadius="12"
+                    Clicked="OnGradeManagementClicked"/>
+
+            <Button Text="📈 Thống kê - Báo cáo" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#1abc9c" TextColor="White" CornerRadius="12"
+                    Clicked="OnReportsClicked"/>
+
+            <Button Text="🚪 Đăng xuất" FontSize="15" Padding="20,15" 
+                    BackgroundColor="#95a5a6" TextColor="White" CornerRadius="12"
+                    Clicked="OnLogoutClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

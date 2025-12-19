@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.GradeManagementPage"
+             Title="📊 Quản lý Điểm"
+             BackgroundColor="#f8f9fa">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <!-- Header -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Nhập &amp; Quản lý Điểm Sinh viên" FontSize="24" FontAttributes="Bold" TextColor="#2c3e50"/>
+                <Label Text="Lựa chọn lớp, môn học và nhập điểm cho sinh viên" FontSize="14" TextColor="#7f8c8d"/>
+            </VerticalStackLayout>
+
+            <!-- Filter Section -->
+            <Frame BorderColor="#3498db" CornerRadius="15" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Bộ lọc" FontSize="16" FontAttributes="Bold"/>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Chọn Lớp" FontSize="13" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Picker x:Name="ClassPicker" Title="Chọn lớp học" TitleColor="#95a5a6"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Chọn Môn Học" FontSize="13" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Picker x:Name="SubjectPicker" Title="Chọn môn học" TitleColor="#95a5a6"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Chọn Loại Điểm" FontSize="13" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Picker x:Name="GradeTypePicker" Title="Chọn loại điểm">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Điểm Quá Trình</x:String>
+                                    <x:String>Điểm Giữa Kỳ</x:String>
+                                    <x:String>Điểm Cuối Kỳ</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <Button Text="Tải Dữ Liệu" FontSize="15" Padding="15,10" 
+                            BackgroundColor="#3498db" TextColor="White" CornerRadius="10"
+                            Clicked="OnLoadDataClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Students Grade List -->
+            <Frame BorderColor="#27ae60" CornerRadius="15" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Danh Sách Sinh Viên" FontSize="16" FontAttributes="Bold"/>
+
+                    <CollectionView x:Name="GradesCollectionView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="15" Margin="0,8" BorderColor="#ecf0f1" CornerRadius="12" HasShadow="True">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="Sinh viên" FontSize="13" TextColor="#7f8c8d"/>
+                                        <Label Text="Điểm" FontSize="13" TextColor="#7f8c8d"/>
+                                        <Entry x:Name="ScoreEntry" Placeholder="Nhập điểm" Keyboard="Numeric"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Statistics -->
+            <Frame BorderColor="#e74c3c" CornerRadius="15" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Thống Kê Điểm" FontSize="16" FontAttributes="Bold"/>
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="auto,auto" ColumnSpacing="10" RowSpacing="10">
+                        <Frame Grid.Row="0" Grid.Column="0" BorderColor="#f39c12" CornerRadius="10" Padding="15" HasShadow="True">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Điểm TB" FontSize="12" TextColor="#7f8c8d"/>
+                                <Label x:Name="AverageGradeLabel" Text="0.0" FontSize="18" FontAttributes="Bold" TextColor="#f39c12"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame Grid.Row="0" Grid.Column="1" BorderColor="#9b59b6" CornerRadius="10" Padding="15" HasShadow="True">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Điểm Cao Nhất" FontSize="12" TextColor="#7f8c8d"/>
+                                <Label x:Name="MaxGradeLabel" Text="0.0" FontSize="18" FontAttributes="Bold" TextColor="#9b59b6"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame Grid.Row="1" Grid.Column="0" BorderColor="#e67e22" CornerRadius="10" Padding="15" HasShadow="True">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Điểm Thấp Nhất" FontSize="12" TextColor="#7f8c8d"/>
+                                <Label x:Name="MinGradeLabel" Text="0.0" FontSize="18" FontAttributes="Bold" TextColor="#e67e22"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame Grid.Row="1" Grid.Column="1" BorderColor="#1abc9c" CornerRadius="10" Padding="15" HasShadow="True">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Đã Nhập" FontSize="12" TextColor="#7f8c8d"/>
+                                <Label x:Name="CountLabel" Text="0/0" FontSize="18" FontAttributes="Bold" TextColor="#1abc9c"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Lưu Điểm" FontSize="15" Padding="20,12" 
+                        BackgroundColor="#27ae60" TextColor="White" CornerRadius="10"
+                        HorizontalOptions="Fill"
+                        Clicked="OnSaveGradesClicked"/>
+                <Button Text="Hủy" FontSize="15" Padding="20,12" 
+                        BackgroundColor="#95a5a6" TextColor="White" CornerRadius="10"
+                        HorizontalOptions="Fill"
+                        Clicked="OnCancelClicked"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

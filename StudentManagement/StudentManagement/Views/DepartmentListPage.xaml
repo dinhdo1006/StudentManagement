@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.DepartmentListPage"
+             Title="Quản lý Khoa"
+             BackgroundColor="#f5f7fa">
+    <VerticalStackLayout Spacing="0">
+        <!-- Header Gradient -->
+        <Frame Padding="0" Margin="0" CornerRadius="0" BorderColor="Transparent" BackgroundColor="#f59e0b" HasShadow="False">
+            <VerticalStackLayout Padding="20,30,20,40" Spacing="10">
+                <Label Text="Khoa" FontSize="32" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="Quản lý thông tin khoa" FontSize="14" TextColor="#fef3c7" Opacity="0.9"/>
+            </VerticalStackLayout>
+        </Frame>
+        <ScrollView>
+            <VerticalStackLayout Padding="20,25" Spacing="15">
+                <Button Text="+ Thêm khoa mới" 
+                        Padding="20,12" 
+                        BackgroundColor="#f59e0b" 
+                        TextColor="White" 
+                        CornerRadius="12" 
+                        FontSize="15" 
+                        FontAttributes="Bold" 
+                        Clicked="OnAddDepartmentClicked"/>
+
+                <CollectionView x:Name="DepartmentsCollectionView"
+                                EmptyView="Chưa có khoa nào">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="20" 
+                                   Margin="0,6" 
+                                   BorderColor="Transparent" 
+                                   CornerRadius="14" 
+                                   HasShadow="True" 
+                                   BackgroundColor="White">
+                                <VerticalStackLayout Spacing="12">
+                                    <Label Text="{Binding DepartmentName}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#1f2937"/>
+
+                                    <Label Text="{Binding DepartmentCode, StringFormat='Mã: {0}'}" 
+                                           FontSize="12" 
+                                           TextColor="#6b7280"/>
+
+                                    <Label Text="{Binding HeadOfDepartment, StringFormat='Trưởng khoa: {0}'}" 
+                                           FontSize="11" 
+                                           TextColor="#9ca3af"/>
+
+                                    <HorizontalStackLayout Spacing="8" Margin="0,8,0,0">
+                                        <!-- ✅ ĐÃ SỬA: Thêm Clicked và CommandParameter -->
+                                        <Button Text="✏️ Sửa" 
+                                                Padding="12,8" 
+                                                BackgroundColor="#3b82f6" 
+                                                TextColor="White" 
+                                                CornerRadius="8" 
+                                                FontSize="12" 
+                                                HorizontalOptions="Fill"
+                                                Clicked="OnEditDepartmentClicked"
+                                                CommandParameter="{Binding DepartmentID}"/>
+
+                                        <!-- ✅ ĐÃ SỬA: Thêm Clicked và CommandParameter -->
+                                        <Button Text="🗑️ Xóa" 
+                                                Padding="12,8" 
+                                                BackgroundColor="#ef4444" 
+                                                TextColor="White" 
+                                                CornerRadius="8" 
+                                                FontSize="12" 
+                                                HorizontalOptions="Fill"
+                                                Clicked="OnDeleteDepartmentClicked"
+                                                CommandParameter="{Binding DepartmentID}"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>

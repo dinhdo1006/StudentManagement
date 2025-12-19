@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.ClassFormPage"
+             Title="Thông tin Lớp học"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <Frame Padding="20" CornerRadius="15" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="FormTitleLabel" 
+                           Text="➕ Thêm Lớp học mới"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Điền thông tin để tạo lớp học mới"
+                           FontSize="14"
+                           TextColor="#64748B"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Form Card -->
+            <Frame Padding="25" CornerRadius="15" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- Mã Lớp -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📝 Mã Lớp *" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#475569"/>
+                        <Frame Padding="0" 
+                               BorderColor="#E2E8F0" 
+                               CornerRadius="10" 
+                               HasShadow="False">
+                            <Entry x:Name="ClassCodeEntry"
+                                   Placeholder="Ví dụ: CNTT2024A"
+                                   FontSize="16"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#94A3B8"
+                                   BackgroundColor="Transparent"
+                                   Margin="10,5"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Tên Lớp -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🏫 Tên Lớp *" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#475569"/>
+                        <Frame Padding="0" 
+                               BorderColor="#E2E8F0" 
+                               CornerRadius="10" 
+                               HasShadow="False">
+                            <Entry x:Name="ClassNameEntry"
+                                   Placeholder="Ví dụ: Công nghệ Thông tin K24A"
+                                   FontSize="16"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#94A3B8"
+                                   BackgroundColor="Transparent"
+                                   Margin="10,5"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Khoa -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🏛️ Khoa *" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#475569"/>
+                        <Frame Padding="0" 
+                               BorderColor="#E2E8F0" 
+                               CornerRadius="10" 
+                               HasShadow="False">
+                            <Picker x:Name="DepartmentPicker"
+                                    Title="-- Chọn khoa --"
+                                    FontSize="16"
+                                    TextColor="#1E293B"
+                                    BackgroundColor="Transparent"
+                                    Margin="10,5"/>
+                        </Frame>
+                        <Label x:Name="DepartmentWarningLabel"
+                               Text="⚠️ Chưa có khoa nào. Vui lòng tạo khoa trước!"
+                               FontSize="12"
+                               TextColor="#EF4444"
+                               IsVisible="False"/>
+                    </VerticalStackLayout>
+
+                    <!-- Niên khóa -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📅 Niên khóa" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#475569"/>
+                        <Frame Padding="0" 
+                               BorderColor="#E2E8F0" 
+                               CornerRadius="10" 
+                               HasShadow="False">
+                            <Entry x:Name="AcademicYearEntry"
+                                   Placeholder="Ví dụ: 2024-2028"
+                                   FontSize="16"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#94A3B8"
+                                   BackgroundColor="Transparent"
+                                   Margin="10,5"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Năm bắt đầu -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📆 Năm bắt đầu" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#475569"/>
+                        <Frame Padding="0" 
+                               BorderColor="#E2E8F0" 
+                               CornerRadius="10" 
+                               HasShadow="False">
+                            <Entry x:Name="StartYearEntry"
+                                   Placeholder="Ví dụ: 2024"
+                                   Keyboard="Numeric"
+                                   FontSize="16"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#94A3B8"
+                                   BackgroundColor="Transparent"
+                                   Margin="10,5"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Năm kết thúc -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📆 Năm kết thúc" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#475569"/>
+                        <Frame Padding="0" 
+                               BorderColor="#E2E8F0" 
+                               CornerRadius="10" 
+                               HasShadow="False">
+                            <Entry x:Name="EndYearEntry"
+                                   Placeholder="Ví dụ: 2028"
+                                   Keyboard="Numeric"
+                                   FontSize="16"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#94A3B8"
+                                   BackgroundColor="Transparent"
+                                   Margin="10,5"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Sĩ số tối đa -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="👥 Sĩ số tối đa" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#475569"/>
+                        <Frame Padding="0" 
+                               BorderColor="#E2E8F0" 
+                               CornerRadius="10" 
+                               HasShadow="False">
+                            <Entry x:Name="MaxStudentsEntry"
+                                   Placeholder="Ví dụ: 40"
+                                   Keyboard="Numeric"
+                                   FontSize="16"
+                                   TextColor="#1E293B"
+                                   PlaceholderColor="#94A3B8"
+                                   BackgroundColor="Transparent"
+                                   Margin="10,5"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Required fields note -->
+                    <Label Text="* Các trường bắt buộc phải điền"
+                           FontSize="12"
+                           TextColor="#64748B"
+                           Margin="0,5,0,0"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Button Grid.Column="0"
+                        Text="💾 Lưu"
+                        Clicked="OnSaveClicked"
+                        BackgroundColor="#10B981"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="55"
+                        FontSize="16"
+                        FontAttributes="Bold">
+                    <Button.Shadow>
+                        <Shadow Brush="#10B981" Offset="0,4" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+
+                <Button Grid.Column="1"
+                        Text="❌ Hủy"
+                        Clicked="OnCancelClicked"
+                        BackgroundColor="#64748B"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="55"
+                        FontSize="16"
+                        FontAttributes="Bold">
+                    <Button.Shadow>
+                        <Shadow Brush="#64748B" Offset="0,4" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

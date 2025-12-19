@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.SubjectFormPage"
+             Title="Thông tin Môn học"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            <!-- Form Card -->
+            <Frame Padding="20" CornerRadius="15" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="20">
+                    <!-- Subject Code -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mã Môn học *" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="SubjectCodeEntry"
+                                   Placeholder="Ví dụ: IT101"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Subject Name -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Tên Môn học *" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="SubjectNameEntry"
+                                   Placeholder="Ví dụ: Lập trình C cơ bản"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Credits -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Số tín chỉ *" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="CreditsEntry"
+                                   Placeholder="Ví dụ: 3"
+                                   Keyboard="Numeric"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Total Hours -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Tổng số giờ" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="TotalHoursEntry"
+                                   Placeholder="Ví dụ: 45"
+                                   Keyboard="Numeric"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Theory Hours -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Số giờ lý thuyết" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="TheoryHoursEntry"
+                                   Placeholder="Ví dụ: 30"
+                                   Keyboard="Numeric"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Practice Hours -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Số giờ thực hành" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="PracticeHoursEntry"
+                                   Placeholder="Ví dụ: 15"
+                                   Keyboard="Numeric"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Description -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mô tả" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Editor x:Name="DescriptionEditor"
+                                    Placeholder="Mô tả về môn học..."
+                                    FontSize="16"
+                                    HeightRequest="100"
+                                    BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Button Grid.Column="0"
+                        Text="💾 Lưu"
+                        Clicked="OnSaveClicked"
+                        BackgroundColor="#10B981"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+
+                <Button Grid.Column="1"
+                        Text="❌ Hủy"
+                        Clicked="OnCancelClicked"
+                        BackgroundColor="#6B7280"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

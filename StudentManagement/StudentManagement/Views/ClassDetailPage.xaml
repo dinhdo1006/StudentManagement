@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.ClassDetailPage"
+             Title="Chi tiết Lớp học"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            <!-- Class Info Card -->
+            <Frame Padding="20" CornerRadius="15" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="📋 Thông tin Lớp học"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1F2937"/>
+
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="120,*" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Mã lớp:" FontSize="14" TextColor="#6B7280"/>
+                        <Label Grid.Row="0" Grid.Column="1" x:Name="ClassCodeLabel" FontSize="14" FontAttributes="Bold" TextColor="#1F2937"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Tên lớp:" FontSize="14" TextColor="#6B7280"/>
+                        <Label Grid.Row="1" Grid.Column="1" x:Name="ClassNameLabel" FontSize="14" FontAttributes="Bold" TextColor="#1F2937"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Khoa:" FontSize="14" TextColor="#6B7280"/>
+                        <Label Grid.Row="2" Grid.Column="1" x:Name="DepartmentLabel" FontSize="14" TextColor="#1F2937"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Niên khóa:" FontSize="14" TextColor="#6B7280"/>
+                        <Label Grid.Row="3" Grid.Column="1" x:Name="AcademicYearLabel" FontSize="14" TextColor="#1F2937"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="Sĩ số:" FontSize="14" TextColor="#6B7280"/>
+                        <Label Grid.Row="4" Grid.Column="1" x:Name="StudentCountLabel" FontSize="14" FontAttributes="Bold" TextColor="#10B981"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Students List -->
+            <Frame Padding="20" CornerRadius="15" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="👥 Danh sách Sinh viên"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1F2937"/>
+
+                    <CollectionView x:Name="StudentsCollectionView"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="10" Margin="0,5" CornerRadius="8" BorderColor="#E5E7EB" HasShadow="False">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                            <Label Text="{Binding FullName}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#1F2937"/>
+                                            <Label Text="{Binding StudentCode}"
+                                                   FontSize="12"
+                                                   TextColor="#6B7280"/>
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1"
+                                               Text="📧"
+                                               FontSize="18"
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                        <CollectionView.EmptyView>
+                            <Label Text="Chưa có sinh viên nào trong lớp"
+                                   FontSize="14"
+                                   TextColor="#9CA3AF"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,20"/>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Button Grid.Column="0"
+                        Text="✏️ Chỉnh sửa"
+                        Clicked="OnEditClicked"
+                        BackgroundColor="#10B981"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+
+                <Button Grid.Column="1"
+                        Text="🗑️ Xóa lớp"
+                        Clicked="OnDeleteClicked"
+                        BackgroundColor="#EF4444"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

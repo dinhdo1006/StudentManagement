@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.SectionFormPage"
+             Title="Thêm lớp học phần">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <Frame BackgroundColor="#16a085" Padding="20" CornerRadius="15" HasShadow="True">
+                <Label Text="📚 THÊM LỚP HỌC PHẦN MỚI"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+            </Frame>
+
+            <!-- Form Fields -->
+            <Frame Padding="20" CornerRadius="15" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Mã lớp học phần -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mã lớp học phần *" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Entry x:Name="SectionCodeEntry"
+                               Placeholder="Ví dụ: CS101-01"
+                               BackgroundColor="#ecf0f1"
+                               TextColor="#2c3e50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Chọn môn học -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Môn học *" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Picker x:Name="SubjectPicker"
+                                Title="-- Chọn môn học --"
+                                BackgroundColor="#ecf0f1"
+                                TextColor="#2c3e50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Chọn giảng viên -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Giảng viên *" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Picker x:Name="LecturerPicker"
+                                Title="-- Chọn giảng viên --"
+                                BackgroundColor="#ecf0f1"
+                                TextColor="#2c3e50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Học kỳ -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Học kỳ *" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Entry x:Name="SemesterEntry"
+                               Placeholder="1, 2, hoặc 3"
+                               Keyboard="Numeric"
+                               BackgroundColor="#ecf0f1"
+                               TextColor="#2c3e50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Năm học -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Năm học *" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Entry x:Name="YearEntry"
+                               Placeholder="Ví dụ: 2024"
+                               Keyboard="Numeric"
+                               BackgroundColor="#ecf0f1"
+                               TextColor="#2c3e50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Số sinh viên tối đa -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Số sinh viên tối đa" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Entry x:Name="MaxStudentsEntry"
+                               Placeholder="Mặc định: 30"
+                               Keyboard="Numeric"
+                               BackgroundColor="#ecf0f1"
+                               TextColor="#2c3e50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Mô tả -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mô tả" FontAttributes="Bold" TextColor="#2c3e50"/>
+                        <Editor x:Name="DescriptionEditor"
+                                Placeholder="Thông tin bổ sung về lớp học phần..."
+                                HeightRequest="100"
+                                BackgroundColor="#ecf0f1"
+                                TextColor="#2c3e50"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="💾 Lưu"
+                        BackgroundColor="#27ae60"
+                        TextColor="White"
+                        CornerRadius="10"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Padding="15"
+                        Clicked="OnSaveClicked"/>
+
+                <Button Grid.Column="1"
+                        Text="❌ Hủy"
+                        BackgroundColor="#95a5a6"
+                        TextColor="White"
+                        CornerRadius="10"
+                        FontSize="16"
+                        Padding="15"
+                        Clicked="OnCancelClicked"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

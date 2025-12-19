@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.StudentDetailPage"
+             Title="👤 Chi tiết Sinh viên">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Frame BorderColor="#6366f1" CornerRadius="10" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="FullNameLabel" FontSize="24" FontAttributes="Bold" TextColor="#333"/>
+                    <Label x:Name="StudentCodeLabel" FontSize="14" TextColor="#666"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="#ddd" CornerRadius="10" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="auto,auto,auto,auto" ColumnSpacing="20" RowSpacing="15">
+                        <Label Grid.Row="0" Grid.Column="0" Text="📧 Email:" FontAttributes="Bold" FontSize="12"/>
+                        <Label Grid.Row="0" Grid.Column="1" x:Name="EmailLabel" FontSize="12"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="📱 Điện thoại:" FontAttributes="Bold" FontSize="12"/>
+                        <Label Grid.Row="1" Grid.Column="1" x:Name="PhoneLabel" FontSize="12"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="🏫 Lớp:" FontAttributes="Bold" FontSize="12"/>
+                        <Label Grid.Row="2" Grid.Column="1" x:Name="ClassLabel" FontSize="12"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="📅 Năm nhập:" FontAttributes="Bold" FontSize="12"/>
+                        <Label Grid.Row="3" Grid.Column="1" x:Name="EnrollmentYearLabel" FontSize="12"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <HorizontalStackLayout Spacing="10" Margin="0,20,0,0">
+                <Button Text="✏️ Chỉnh sửa" Padding="20,10" 
+                        BackgroundColor="#3b82f6" TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="OnEditClicked"/>
+                <Button Text="🗑️ Xóa" Padding="20,10" 
+                        BackgroundColor="#ef4444" TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="OnDeleteClicked"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

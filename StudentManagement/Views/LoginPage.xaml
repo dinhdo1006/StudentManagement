@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:StudentManagement.ViewModels"
+             x:Class="StudentManagement.Views.LoginPage"
+             x:DataType="viewmodel:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#512BD4">
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="40" VerticalOptions="Center">
+            <Label Text="Hệ Thống Quản Lý Sinh Viên" FontSize="28" FontAttributes="Bold" 
+                   TextColor="White" HorizontalTextAlignment="Center" Margin="0,0,0,10"/>
+            <Label Text="Khoa Công Nghệ Thông Tin" FontSize="16" TextColor="White" 
+                   HorizontalTextAlignment="Center" Opacity="0.8" Margin="0,0,0,30"/>
+
+            <Frame BackgroundColor="White" CornerRadius="20" HasShadow="True" Padding="30">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Đăng Nhập" FontSize="24" FontAttributes="Bold" 
+                           TextColor="#512BD4" HorizontalTextAlignment="Center"/>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Tên đăng nhập" FontSize="14" TextColor="#6E6E6E"/>
+                        <Entry Text="{Binding Username}" Placeholder="Nhập tên đăng nhập" 
+                               HeightRequest="50" FontSize="16"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Mật khẩu" FontSize="14" TextColor="#6E6E6E"/>
+                        <Entry Text="{Binding Password}" Placeholder="Nhập mật khẩu" 
+                               IsPassword="True" HeightRequest="50" FontSize="16"/>
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" 
+                           TextColor="Red" FontSize="14" HorizontalTextAlignment="Center"/>
+
+                    <Button Text="Đăng Nhập" Command="{Binding LoginCommand}" 
+                            BackgroundColor="#512BD4" TextColor="White" 
+                            CornerRadius="8" HeightRequest="50" IsEnabled="{Binding IsNotBusy}"/>
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+                                      Color="#512BD4" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#33FFFFFF" CornerRadius="15" Padding="20" Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Tài khoản mặc định:" FontSize="14" FontAttributes="Bold" 
+                           TextColor="White" HorizontalTextAlignment="Center"/>
+                    <Label Text="Admin: admin / 123456" TextColor="White" FontSize="12" 
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Giảng viên: gv001 / 123456" TextColor="White" FontSize="12" 
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Sinh viên: 20001 / 123456" TextColor="White" FontSize="12" 
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

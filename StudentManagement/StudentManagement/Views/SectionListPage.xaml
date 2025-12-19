@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.SectionListPage"
+             Title="Quản lý Lớp học phần"
+             BackgroundColor="#f5f7fa">
+
+    <VerticalStackLayout Spacing="0">
+        <!-- Header -->
+        <Frame Padding="0" Margin="0" CornerRadius="0" BorderColor="Transparent" 
+               BackgroundColor="#16a085" HasShadow="False">
+            <VerticalStackLayout Padding="20,30,20,40" Spacing="10">
+                <Label Text="Lớp học phần" FontSize="32" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="Quản lý thông tin lớp học phần" FontSize="14" TextColor="#d5f4e6" Opacity="0.9"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20,25" Spacing="15">
+
+                <!-- Nút thêm mới -->
+                <Button Text="➕ Thêm lớp học phần mới" 
+                        Padding="20,12" 
+                        BackgroundColor="#16a085" 
+                        TextColor="White" 
+                        CornerRadius="12" 
+                        FontSize="15" 
+                        FontAttributes="Bold" 
+                        Clicked="OnAddSectionClicked"/>
+
+                <!-- Danh sách Section -->
+                <CollectionView x:Name="SectionsCollectionView"
+                                EmptyView="Chưa có lớp học phần nào">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="20" 
+                                   Margin="0,6" 
+                                   BorderColor="Transparent" 
+                                   CornerRadius="14" 
+                                   HasShadow="True" 
+                                   BackgroundColor="White">
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <!-- Tên môn học -->
+                                    <Label Text="{Binding Subject.SubjectName}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#1f2937"/>
+
+                                    <!-- Mã section -->
+                                    <Label FontSize="12" TextColor="#6b7280">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📋 Mã lớp: "/>
+                                                <Span Text="{Binding SectionCode}" FontAttributes="Bold"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Giảng viên -->
+                                    <Label FontSize="12" TextColor="#6b7280">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="👨‍🏫 GV: "/>
+                                                <Span Text="{Binding LecturerName}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Học kỳ và năm -->
+                                    <Label FontSize="12" TextColor="#6b7280">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📅 Học kỳ "/>
+                                                <Span Text="{Binding Semester}"/>
+                                                <Span Text=" - Năm "/>
+                                                <Span Text="{Binding Year}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Số sinh viên -->
+                                    <Label FontSize="12" TextColor="#6b7280">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="👥 Sĩ số: "/>
+                                                <Span Text="{Binding EnrolledCount}" FontAttributes="Bold"/>
+                                                <Span Text="/"/>
+                                                <Span Text="{Binding MaxStudents}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Nút Sửa/Xóa -->
+                                    <HorizontalStackLayout Spacing="8" Margin="0,8,0,0">
+                                        <Button Text="✏️ Sửa" 
+                                                Padding="12,8" 
+                                                BackgroundColor="#3b82f6" 
+                                                TextColor="White" 
+                                                CornerRadius="8" 
+                                                FontSize="12" 
+                                                HorizontalOptions="Fill"
+                                                Clicked="OnEditSectionClicked"
+                                                CommandParameter="{Binding SectionID}"/>
+
+                                        <Button Text="🗑️ Xóa" 
+                                                Padding="12,8" 
+                                                BackgroundColor="#ef4444" 
+                                                TextColor="White" 
+                                                CornerRadius="8" 
+                                                FontSize="12" 
+                                                HorizontalOptions="Fill"
+                                                Clicked="OnDeleteSectionClicked"
+                                                CommandParameter="{Binding SectionID}"/>
+                                    </HorizontalStackLayout>
+
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+
+</ContentPage>

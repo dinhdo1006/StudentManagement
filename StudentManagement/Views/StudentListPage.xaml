@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.StudentListPage"
+             Title="📚 Quản lý Sinh viên"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+        <!-- Search Bar -->
+        <Frame Grid.Row="0" Padding="0" Margin="0,0,0,15" CornerRadius="10" BorderColor="Transparent" HasShadow="True">
+            <Grid ColumnDefinitions="*,Auto" Padding="10">
+                <Entry x:Name="SearchEntry"
+                       Placeholder="🔍 Tìm kiếm sinh viên..."
+                       TextChanged="OnSearchTextChanged"
+                       VerticalOptions="Center"
+                       BackgroundColor="Transparent"/>
+
+                <Button Grid.Column="1"
+                        Text="➕ Thêm mới"
+                        Clicked="OnAddStudentClicked"
+                        BackgroundColor="#6366F1"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Padding="15,8"/>
+            </Grid>
+        </Frame>
+
+        <!-- Students List -->
+        <CollectionView x:Name="StudentsCollectionView"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" 
+                           CornerRadius="10" 
+                           BorderColor="Transparent" 
+                           HasShadow="True"
+                           BackgroundColor="White">
+                        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                            <!-- Student Info -->
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding FullName}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#1F2937"/>
+
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding StudentCode}"
+                                   FontSize="14"
+                                   TextColor="#6B7280"
+                                   Margin="0,5,0,0"/>
+
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   Text="{Binding Email}"
+                                   FontSize="12"
+                                   TextColor="#9CA3AF"
+                                   Margin="0,5,0,0"/>
+
+                            <!-- Action Buttons -->
+                            <HorizontalStackLayout Grid.Row="0" Grid.RowSpan="3" Grid.Column="1"
+                                                   VerticalOptions="Center"
+                                                   Spacing="10">
+                                <Button Text="✏️"
+                                        Clicked="OnEditStudentClicked"
+                                        CommandParameter="{Binding StudentID}"
+                                        BackgroundColor="#10B981"
+                                        TextColor="White"
+                                        CornerRadius="5"
+                                        WidthRequest="45"
+                                        HeightRequest="45"/>
+
+                                <Button Text="🗑️"
+                                        Clicked="OnDeleteStudentClicked"
+                                        CommandParameter="{Binding StudentID}"
+                                        BackgroundColor="#EF4444"
+                                        TextColor="White"
+                                        CornerRadius="5"
+                                        WidthRequest="45"
+                                        HeightRequest="45"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                    <Label Text="📭"
+                           FontSize="48"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Không tìm thấy sinh viên nào"
+                           FontSize="16"
+                           TextColor="#6B7280"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

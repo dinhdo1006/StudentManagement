@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.DepartmentFormPage"
+             Title="Thông tin Khoa"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            <!-- Form Card -->
+            <Frame Padding="20" CornerRadius="15" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="20">
+                    <!-- Department Code -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mã Khoa *" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="DepartmentCodeEntry"
+                                   Placeholder="Ví dụ: CNTT"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Department Name -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Tên Khoa *" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Entry x:Name="DepartmentNameEntry"
+                                   Placeholder="Ví dụ: Công nghệ Thông tin"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Description -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mô tả" FontSize="14" TextColor="#6B7280"/>
+                        <Frame Padding="0" BorderColor="#E5E7EB" CornerRadius="8" HasShadow="False">
+                            <Editor x:Name="DescriptionEditor"
+                                    Placeholder="Mô tả về khoa..."
+                                    FontSize="16"
+                                    HeightRequest="100"
+                                    BackgroundColor="Transparent"/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Button Grid.Column="0"
+                        Text="💾 Lưu"
+                        Clicked="OnSaveClicked"
+                        BackgroundColor="#10B981"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+
+                <Button Grid.Column="1"
+                        Text="❌ Hủy"
+                        Clicked="OnCancelClicked"
+                        BackgroundColor="#6B7280"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

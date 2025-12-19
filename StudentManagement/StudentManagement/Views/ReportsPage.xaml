@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.ReportsPage"
+             Title="Thống kê - Báo cáo"
+             BackgroundColor="#f5f7fa">
+
+    <VerticalStackLayout Spacing="0">
+        <Frame Padding="0" Margin="0" CornerRadius="0" BorderColor="Transparent" BackgroundColor="#06b6d4" HasShadow="False">
+            <VerticalStackLayout Padding="20,30,20,40" Spacing="10">
+                <Label Text="Báo cáo" FontSize="32" FontAttributes="Bold" TextColor="White"/>
+                <!-- SỬA '&' thành '&amp;' -->
+                <Label Text="Thống kê &amp; phân tích dữ liệu" FontSize="14" TextColor="#cffafe" Opacity="0.9"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20,25" Spacing="20">
+
+                <!-- Stats with Added Labels -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="auto,auto,auto" ColumnSpacing="12" RowSpacing="12">
+
+                    <!-- Total Students -->
+                    <Frame Grid.Row="0" Grid.Column="0" Padding="20" CornerRadius="14" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="👥" FontSize="28"/>
+                            <Label Text="Tổng SV"/>
+                            <Label x:Name="TotalStudentsLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="#06b6d4"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Passed -->
+                    <Frame Grid.Row="0" Grid.Column="1" Padding="20" CornerRadius="14" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="✅" FontSize="28"/>
+                            <Label Text="Đạt"/>
+                            <Label x:Name="PassedStudentsLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="#10b981"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Failed -->
+                    <Frame Grid.Row="1" Grid.Column="0" Padding="20" CornerRadius="14" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="❌" FontSize="28"/>
+                            <Label Text="Không đạt"/>
+                            <Label x:Name="FailedStudentsLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="#ef4444"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Average -->
+                    <Frame Grid.Row="1" Grid.Column="1" Padding="20" CornerRadius="14" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="⭐" FontSize="28"/>
+                            <Label Text="Điểm TB"/>
+                            <Label x:Name="AverageGradeLabel" Text="0.0" FontSize="22" FontAttributes="Bold" TextColor="#f59e0b"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- NEW: Total Classes -->
+                    <Frame Grid.Row="2" Grid.Column="0" Padding="20" CornerRadius="14" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="🏫"/>
+                            <Label Text="Lớp học"/>
+                            <Label x:Name="TotalClassesLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="#2563eb"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- NEW: Departments -->
+                    <Frame Grid.Row="2" Grid.Column="1" Padding="20" CornerRadius="14" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="🏢"/>
+                            <Label Text="Khoa"/>
+                            <Label x:Name="TotalDepartmentsLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="#9333ea"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                </Grid>
+
+                <!-- NEW: Subjects + Pass Rate -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Frame Padding="20" BackgroundColor="White" CornerRadius="14">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="📚"/>
+                            <Label Text="Môn học"/>
+                            <Label x:Name="TotalSubjectsLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="#64748b"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Padding="20" BackgroundColor="White" CornerRadius="14">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="📈"/>
+                            <Label Text="Tỷ lệ đạt"/>
+                            <Label x:Name="PassRateLabel" Text="0%" FontSize="22" FontAttributes="Bold" TextColor="#22c55e"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Grade Distribution -->
+                <Frame Padding="20" CornerRadius="14" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Phân bố điểm" FontSize="16" FontAttributes="Bold"/>
+                        <VerticalStackLayout x:Name="GradeDistributionContainer"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button Text="Xuất báo cáo" BackgroundColor="#06b6d4" TextColor="White" CornerRadius="12"
+                        Clicked="OnExportReportClicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+
+</ContentPage>

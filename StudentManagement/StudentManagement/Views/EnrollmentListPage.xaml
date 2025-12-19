@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentManagement.Views.EnrollmentListPage"
+             Title="Danh sách đăng ký">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+
+        <!-- Header với tìm kiếm -->
+        <Frame Grid.Row="0" Padding="15" CornerRadius="10" BackgroundColor="#3498db" Margin="5">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="📚 QUẢN LÝ ĐĂNG KÝ MÔN HỌC"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+
+                <!-- Chọn sinh viên để xem -->
+                <Picker x:Name="StudentPicker"
+                        Title="-- Chọn sinh viên để xem --"
+                        BackgroundColor="White"
+                        SelectedIndexChanged="OnStudentFilterChanged"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Danh sách môn đã đăng ký -->
+        <ScrollView Grid.Row="1" Margin="5">
+            <VerticalStackLayout Spacing="10">
+
+                <!-- Thống kê -->
+                <Frame Padding="15" CornerRadius="10" BackgroundColor="#e8f5e9">
+                    <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                        <VerticalStackLayout>
+                            <Label x:Name="TotalEnrolledLabel" 
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#27ae60"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Môn đã đăng ký"
+                                   FontSize="12"
+                                   TextColor="#7f8c8d"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!-- Danh sách -->
+                <CollectionView x:Name="EnrollmentsCollectionView"
+                                SelectionMode="None"
+                                EmptyView="Chưa có môn học nào được đăng ký">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="15" 
+                                   Margin="0,5"
+                                   CornerRadius="10"
+                                   BackgroundColor="White"
+                                   BorderColor="#bdc3c7">
+
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" 
+                                      ColumnDefinitions="*,Auto"
+                                      RowSpacing="8">
+
+                                    <!-- Tên môn học -->
+                                    <Label Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding Section.Subject.SubjectName}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#2c3e50"/>
+
+                                    <!-- Trạng thái -->
+                                    <Frame Grid.Row="0" Grid.Column="1"
+                                           Padding="8,4"
+                                           CornerRadius="5"
+                                           BackgroundColor="{Binding StatusColor}"
+                                           HasShadow="False">
+                                        <Label Text="{Binding Status}"
+                                               TextColor="White"
+                                               FontSize="12"
+                                               FontAttributes="Bold"/>
+                                    </Frame>
+
+                                    <!-- Thông tin sinh viên -->
+                                    <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                           FontSize="13"
+                                           TextColor="#7f8c8d">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="👤 "/>
+                                                <Span Text="{Binding StudentInfo}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Mã section -->
+                                    <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                           FontSize="13"
+                                           TextColor="#7f8c8d">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📋 Mã lớp: "/>
+                                                <Span Text="{Binding Section.SectionCode}" FontAttributes="Bold"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Giảng viên -->
+                                    <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                                           FontSize="13"
+                                           TextColor="#7f8c8d">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="👨‍🏫 GV: "/>
+                                                <Span Text="{Binding LecturerName}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Ngày đăng ký -->
+                                    <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                                           FontSize="13"
+                                           TextColor="#7f8c8d">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📅 Ngày ĐK: "/>
+                                                <Span Text="{Binding EnrollmentDate, StringFormat='{0:dd/MM/yyyy}'}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Điểm -->
+                                    <Label Grid.Row="5" Grid.Column="0"
+                                           FontSize="14"
+                                           FontAttributes="Bold">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📊 Điểm: "/>
+                                                <Span Text="{Binding FinalGradeDisplay}" TextColor="#e74c3c"/>
+                                                <Span Text=" ("/>
+                                                <Span Text="{Binding LetterGrade}" TextColor="#e74c3c"/>
+                                                <Span Text=")"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Nút hủy đăng ký -->
+                                    <Button Grid.Row="5" Grid.Column="1"
+                                            Text="Hủy ĐK"
+                                            BackgroundColor="#e74c3c"
+                                            TextColor="White"
+                                            CornerRadius="8"
+                                            FontSize="12"
+                                            Padding="15,8"
+                                            Clicked="OnCancelEnrollmentClicked"
+                                            CommandParameter="{Binding EnrollmentID}"/>
+
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Nút đăng ký môn mới -->
+        <Button Grid.Row="2"
+                Text="➕ Đăng ký môn học mới"
+                BackgroundColor="#27ae60"
+                TextColor="White"
+                CornerRadius="8"
+                FontSize="16"
+                FontAttributes="Bold"
+                Padding="15"
+                Margin="5"
+                Clicked="OnAddEnrollmentClicked"/>
+
+    </Grid>
+
+</ContentPage>
